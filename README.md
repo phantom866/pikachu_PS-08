@@ -1,73 +1,66 @@
-# React + TypeScript + Vite
+React Skeleton
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+***🚀 DevWrap 2.0 — Repository Setup Guide***
 
-Currently, two official plugins are available:
+Follow these steps carefully to set up your team repository correctly.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 1️⃣ Fork the Repository
+Go to the main repository link shared by the organizers
+Click the Fork button (top-right corner) on GitHub
+This creates a copy of the repository under your account
+- 2️⃣ Rename Your Forked Repository
 
-## React Compiler
+After forking:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open your forked repository
+Go to Settings → Repository Name
+Rename it using the format:
+TeamName_ProjectId
+✅ Example:
+CodeWarriors_DW102
 
-## Expanding the ESLint configuration
+⚠️ This format is mandatory for evaluation and tracking.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- 3️⃣ Add Your Team Members as Contributors
+Go to Settings → Collaborators
+Click Add people
+Enter your teammates’ GitHub usernames
+Send the invite
+Teammates must accept the invitation
+💡 Tip:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Ensure all team members are added — commits from non-members may not be considered.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- 4️⃣ Clone the Repository to Your Local Machine
+🔹 Step 1: Copy Repo URL
+Go to your forked repo
+Click Code → HTTPS
+Copy the URL
+🔹 Step 2: Clone using Git
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Open terminal / command prompt:
+```bash
+git clone https://github.com/your-username/TeamName_ProjectId.git
+```
+🔹 Step 3: Move into Project Folder
+cd TeamName_ProjectId
+- 5️⃣ Start Working Locally
+🔹 Create a new branch (recommended)
+```bash
+git checkout -b feature/your-feature-name
+```
+🔹 Make changes, then commit
+```bash
+git add .
+git commit -m "Added: feature description"
+```
+🔹 Push changes to GitHub
+```bash
+git push origin feature/your-feature-name
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+✅ Final Checklist
+✔ Repository name follows TeamName_ProjectId
+✔ All teammates added as collaborators
+✔ Code pushed to GitHub regularly
+✔ Proper commit messages used
