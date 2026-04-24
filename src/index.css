@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #0D0F1C;
+  --color-midnight-2: #12152A;
+  --color-crimson: #C1121F;
+  --color-crimson-dim: rgba(193,18,31,0.35);
+  --color-flame: #E85D04;
+  --color-ghost: #F0EAD6;
+  --color-ghost-dim: rgba(240,234,214,0.55);
+  --color-gold: #D4AF37;
+  --color-gold-dim: rgba(212,175,55,0.45);
+  
+  --font-title: 'Cinzel', serif;
+  --font-body: 'Noto Serif JP', serif;
+  
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-flicker: flicker 2.5s ease-in-out infinite;
+  --animate-slashIn: slashIn 0.32s cubic-bezier(0.25,1,0.5,1) forwards;
+  --animate-fadeUp: fadeUp 0.4s forwards;
+  --animate-redPulse: redPulse 1.5s ease-in-out infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-midnight text-ghost font-body antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(13,15,28,0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(193,18,31,0.38);
+    box-shadow: 0 0 18px rgba(193,18,31,0.38);
+    border-radius: 3px;
+  }
+  .ds-btn {
+    @apply font-title font-semibold text-ghost text-sm px-5 py-2.5 rounded-full border cursor-pointer relative overflow-hidden transition-all;
+    background: rgba(13, 15, 28, 0.9);
+    border-color: var(--color-crimson);
+    letter-spacing: 0.05em;
+  }
+  .ds-btn:hover {
+    background: rgba(193,18,31,0.22);
+    box-shadow: 0 0 16px rgba(193,18,31,0.5);
+  }
+  .ds-btn:active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes flicker {
+  0%, 100% { box-shadow: inset 0 0 6px rgba(193,18,31,0.15); }
+  50% { box-shadow: inset 0 0 18px rgba(193,18,31,0.45); }
+}
+
+@keyframes slashIn {
+  0% { opacity: 0; transform: translateX(-16px); clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%); }
+  100% { opacity: 1; transform: translateX(0); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(5px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes redPulse {
+  0%, 100% { box-shadow: inset 0 0 20px rgba(193,18,31,0.15); }
+  50% { box-shadow: inset 0 0 40px rgba(193,18,31,0.65); }
+}
